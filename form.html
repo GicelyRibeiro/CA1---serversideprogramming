@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validation Form</title>
+    
+</head>
+<link rel="stylesheet" href="style.css">
+<script src="script.js"></script>
+<form id="userForm" action="http://localhost:3001/submit" method="POST">
+
+
+<body>
+
+<!--Create a file named form.html with an input form that collects the following data:
+o First Name
+o Last Name
+o Email
+o Phone Number
+o Eircode-->
+
+    <h2>User Information Form</h2>
+    
+    <form>
+    <label>First Name:</label><br>
+    <input type="text" name="firstName" required><br><br>
+
+    <label>Last Name:</label><br>
+    <input type="text" name="lastName" required><br><br>
+
+    <label>Email:</label><br>
+    <input type="email" name="email" required><br><br>
+
+    <label>Phone Number:</label><br>
+    <input type="tel" name="phone" required><br><br>
+
+    <label>Eircode:</label><br>
+    <input type="text" name="eircode" required><br><br>
+
+    <input type="submit" value="Submit">
+  </form>
+
+</body>
+<script>
+document.getElementById("userForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  let firstName = document.getElementById("firstName").value.trim();
+  let lastName = document.getElementById("lastName").value.trim();
+  let email = document.getElementById("email").value.trim();
+  let phone = document.getElementById("phone").value.trim();
+  let eircode = document.getElementById("eircode").value.trim();
+
+  if (!/^[A-Za-z0-9]{1,20}$/.test(firstName)) {
+    alert("First Name must be letters or numbers, up to 20 characters.");
+    return;
+  }
+
+  if (!/^[A-Za-z0-9]{1,20}$/.test(lastName)) {
+    alert("Last Name must be letters or numbers, up to 20 characters.");
+    return;
+  }
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    alert("Please enter a valid email address.");
+    return;
+  }
+
+  if (!/^[0-9]{10}$/.test(phone)) {
+    alert("Phone Number must be exactly 10 digits.");
+    return;
+  }
+
+  if (!/^[0-9][A-Za-z0-9]{5}$/.test(eircode)) {
+    alert("Eircode must start with a number and have 6 letters/numbers total.");
+    return;
+  }
+
+  alert("Form submitted successfully!");
+  this.submit();
+});
+</script>
+</html>
